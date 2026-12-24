@@ -41,6 +41,8 @@ export {
   GluonAPIError,
   RevisionChangedError,
 } from "./client.js";
+export { IncompleteResultError, requireComplete } from "./completeness.js";
+export type { CompletenessReport } from "./completeness.js";
 export { BoundDatasource } from "./bound-datasource.js";
 export {
   DashboardBlocks,

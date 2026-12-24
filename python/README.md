@@ -72,6 +72,28 @@ result = pg.query("SELECT * FROM users LIMIT 10")
 print(result.rows)
 ```
 
+## Partial results
+
+Not in the published 0.1.0; available from the next release.
+
+The server returns at most 5,000 rows or 5 MiB per query. A cut result emits
+`PartialResultWarning`. In a job that must not save partial data, require a complete
+result:
+
+```python
+rows = pg.query("SELECT * FROM daily_sales").require_complete().rows
+```
+
+`require_complete()` returns the result, or raises `IncompleteResultError` (with the
+result on `.result`) when rows are missing or the server did not say.
+
+`result.truncated` is `True`, `False`, or `None` when the server did not report it, and
+`result.truncation_reason` is `max_rows` or `max_bytes`. `result.row_count`
+is the number of rows returned, not the number the query matched. The total is
+normally **absent** when a result was cut, because the server stops reading at its
+limit; run a separate `COUNT(*)` when you need it.
+`result.meta` holds the full response metadata.
+
 ## Optional pandas integration
 
 ```bash

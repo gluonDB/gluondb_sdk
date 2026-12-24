@@ -32,10 +32,16 @@ All endpoints require `X-API-Key` header.
   "meta": {
     "api_version": "v1",
     "datasource_id": "uuid",
-    "execution_time_ms": 42
+    "execution_time_ms": 42,
+    "truncated": false,
+    "total_rows_before_truncation": 2
   }
 }
 ```
+
+When rows are left out, `truncated` is `true`, `truncation_reason` is `max_rows` or
+`max_bytes`, and `total_rows_before_truncation` is normally absent. `row_count` is always
+the number of rows returned.
 
 ### GET /v1/projects — response
 
@@ -83,7 +89,14 @@ interface GluonDBConfig {
 
 interface Column { name: string; type: string; }
 interface QueryData { columns: Column[]; rows: any[][]; row_count: number; }
-interface QueryMeta { api_version: string; datasource_id: string; execution_time_ms: number; }
+interface QueryMeta {
+  api_version: string;
+  datasource_id: string;
+  execution_time_ms: number;
+  truncated?: boolean;
+  truncation_reason?: string;
+  total_rows_before_truncation?: number;
+}
 type QueryResponse = { data: QueryData; meta: QueryMeta; }
 
 interface DatasourceByName { projectId: string; name: string; }
@@ -98,6 +111,10 @@ class GluonAPIError extends Error {
   code: string;
   status: number;
 }
+
+// Returns its argument, or throws when rows are missing or completeness is unknown.
+function requireComplete<T>(response: T): T;
+class IncompleteResultError<T> extends Error { response: T; }
 ```
 
 ### Methods
@@ -131,7 +148,12 @@ class QueryResult:
     datasource_id: str
     execution_time_ms: int
     api_version: str
+    truncated: bool | None                    # None: the server did not say
+    truncation_reason: str | None             # "max_rows" or "max_bytes"
+    total_rows_before_truncation: int | None  # normally None when truncated
+    meta: dict[str, Any]                      # full response metadata
 
+    def require_complete(self) -> QueryResult: ...  # or raises IncompleteResultError
     def to_dataframe(self) -> pd.DataFrame: ...
 
 @dataclass

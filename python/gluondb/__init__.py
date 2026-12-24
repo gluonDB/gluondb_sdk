@@ -35,7 +35,14 @@ from .resources.dashboards import (
     DashboardsResource,
 )
 from .resources.projects import AsyncProjectsResource, ProjectsResource
-from .types import Column, Datasource, Project, QueryResult
+from .types import (
+    Column,
+    Datasource,
+    IncompleteResultError,
+    PartialResultWarning,
+    Project,
+    QueryResult,
+)
 
 __all__ = [
     "GluonDB",
@@ -46,6 +53,8 @@ __all__ = [
     "DashboardConflictError",
     "RevisionChangedError",
     "QueryResult",
+    "IncompleteResultError",
+    "PartialResultWarning",
     "Column",
     "Project",
     "Datasource",

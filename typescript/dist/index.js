@@ -30,6 +30,7 @@ export class GluonDB {
     }
 }
 export { DashboardConflictError, GluonAPIError, RevisionChangedError, } from "./client.js";
+export { IncompleteResultError, requireComplete } from "./completeness.js";
 export { BoundDatasource } from "./bound-datasource.js";
 export { DashboardBlocks, DashboardDraft, DashboardOperations, DashboardsResource, } from "./resources/dashboards.js";
 //# sourceMappingURL=index.js.map

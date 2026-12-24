@@ -24,6 +24,8 @@ export declare class GluonDB {
     datasource(ref: DatasourceRef): BoundDatasource;
 }
 export { DashboardConflictError, GluonAPIError, RevisionChangedError, } from "./client.js";
+export { IncompleteResultError, requireComplete } from "./completeness.js";
+export type { CompletenessReport } from "./completeness.js";
 export { BoundDatasource } from "./bound-datasource.js";
 export { DashboardBlocks, DashboardDraft, DashboardOperations, DashboardsResource, } from "./resources/dashboards.js";
 export type { DatasourceRef, DatasourceByName } from "./bound-datasource.js";
