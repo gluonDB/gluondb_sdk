@@ -20,6 +20,28 @@ const result = await pg.query("SELECT * FROM users LIMIT 10");
 console.log(result.data.rows);
 ```
 
+## Partial results
+
+Not in the published 0.1.0; available from the next release.
+
+The server returns at most 5,000 rows or 5 MiB per query. In a job that must not save
+partial data, require a complete result:
+
+```typescript
+import { requireComplete } from "@gluondb/sdk";
+
+const { data } = requireComplete(await pg.query("SELECT * FROM daily_sales"));
+```
+
+`requireComplete()` returns the response, or throws `IncompleteResultError` (with the
+response on `.response`) when rows are missing or the server did not say.
+
+`result.meta.truncated` is absent when the server did not report it, and
+`result.meta.truncation_reason` is `max_rows` or `max_bytes`. `result.data.row_count`
+is the number of rows returned, not the number the query matched. The total is
+normally **absent** when a result was cut, because the server stops reading at its
+limit; run a separate `COUNT(*)` when you need it.
+
 ## Runtime
 
 - Node.js `>=18` is required.

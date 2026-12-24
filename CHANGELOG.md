@@ -5,6 +5,11 @@ All notable changes to this project are documented in this file.
 ## Unreleased
 
 ### Added
+- Query results report whether they are complete: `truncated`, `truncation_reason` and
+  `total_rows_before_truncation` in both SDKs, plus the full `meta` in Python.
+- `result.require_complete()` (Python) and `requireComplete(response)` (TypeScript)
+  raise `IncompleteResultError` for a partial result or unknown completeness.
+- Python emits `PartialResultWarning` when the server returns a partial result.
 - Typed TypeScript and synchronous/asynchronous Python Dashboard v2 builders.
 - Generated dashboard document and operation models sourced from the canonical
   GluonDB JSON Schema artifacts.

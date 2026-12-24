@@ -38,7 +38,7 @@ npm install @gluondb/sdk
 ### Quick start
 
 ```typescript
-import { GluonDB } from "@gluondb/sdk";
+import { GluonDB, requireComplete } from "@gluondb/sdk";
 
 const gluon = new GluonDB({ apiKey: process.env.GLUONDB_KEY! });
 
@@ -49,6 +49,9 @@ const result = await pg.query("SELECT * FROM users LIMIT 10");
 console.log(result.data.columns); // [{ name, type }, ...]
 console.log(result.data.rows);    // [[...], ...]
 console.log(result.meta.execution_time_ms);
+
+// Results stop at 5,000 rows / 5 MiB. Throw instead of using a partial one (after 0.1.0):
+const { data } = requireComplete(await pg.query("SELECT * FROM daily_sales"));
 
 // Or bind by project + datasource name
 const mysql = gluon.datasource({ projectId: "proj-uuid", name: "my-mysql" });
@@ -69,7 +72,7 @@ interface GluonDBConfig {
 
 | Type | Fields |
 |------|--------|
-| `QueryResponse` | `data: { columns, rows, row_count }`, `meta: { datasource_id, execution_time_ms, api_version }` |
+| `QueryResponse` | `data: { columns, rows, row_count }`, `meta: { datasource_id, execution_time_ms, api_version, truncated?, truncation_reason?, total_rows_before_truncation? }` |
 | `Project` | `id`, `name`, `created_at` |
 | `Datasource` | `id`, `name`, `db_type`, `created_at` |
 | `Column` | `name`, `type` |
@@ -111,7 +114,10 @@ pg = gluon.datasource("ds-uuid")
 result = pg.query("SELECT * FROM users LIMIT 10")
 print(result.columns)   # [Column(name=..., type=...), ...]
 print(result.rows)      # [[...], ...]
-print(result.row_count)
+print(result.row_count)   # rows returned, not rows matched
+
+# Results stop at 5,000 rows / 5 MiB. Raise instead of using a partial one (after 0.1.0):
+rows = pg.query("SELECT * FROM daily_sales").require_complete().rows
 
 # Convert to pandas DataFrame
 df = result.to_dataframe()
@@ -147,7 +153,7 @@ GluonDB(
 
 | Type | Fields |
 |------|--------|
-| `QueryResult` | `columns: list[Column]`, `rows`, `row_count`, `datasource_id`, `execution_time_ms`, `api_version` |
+| `QueryResult` | `columns: list[Column]`, `rows`, `row_count`, `datasource_id`, `execution_time_ms`, `api_version`, `truncated`, `truncation_reason`, `total_rows_before_truncation`, `meta` |
 | `Project` | `id`, `name`, `created_at` |
 | `Datasource` | `id`, `name`, `db_type`, `created_at` |
 | `Column` | `name: str`, `type: str` |

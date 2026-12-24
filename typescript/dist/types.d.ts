@@ -26,11 +26,21 @@ export interface Column {
 export interface QueryData {
     columns: Column[];
     rows: any[][];
+    /** Rows returned, not rows the query matched. See `QueryMeta.truncated`. */
     row_count: number;
 }
 export interface QueryMeta extends ApiMeta {
     datasource_id: string;
     execution_time_ms: number;
+    /** Whether rows were left out. Absent when the server did not report it. */
+    truncated?: boolean;
+    /** Which limit cut the result: `max_rows` or `max_bytes`. */
+    truncation_reason?: string;
+    /**
+     * Normally absent when `truncated` is true, because the server stops reading at its
+     * limit. Run a `COUNT(*)` when you need the total.
+     */
+    total_rows_before_truncation?: number;
 }
 export type QueryResponse = {
     data: QueryData;
