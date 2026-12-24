@@ -22,7 +22,7 @@ console.log(result.data.rows);
 
 ## Partial results
 
-Not in the published 0.1.0; available from the next release.
+Requires 0.2.0 or later.
 
 The server returns at most 5,000 rows or 5 MiB per query. In a job that must not save
 partial data, require a complete result:
@@ -54,6 +54,8 @@ limit; run a separate `COUNT(*)` when you need it.
 - `apiVersion` (default: `v1`): API version segment.
 
 ## Dashboard authoring
+
+Requires 0.2.0 or later.
 
 Give the API key **Dashboard drafter** permissions in GluonDB and explicitly
 select its dashboard projects and datasource/schema access. Selected projects

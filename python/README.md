@@ -10,6 +10,8 @@ pip install gluondb
 
 ## Dashboard authoring
 
+Requires 0.2.0 or later.
+
 Give the API key **Dashboard drafter** permissions in GluonDB and explicitly
 select its dashboard projects and datasource/schema access. Selected projects
 permit reading saved SQL and text. Query execution remains separately scoped;
@@ -74,7 +76,7 @@ print(result.rows)
 
 ## Partial results
 
-Not in the published 0.1.0; available from the next release.
+Requires 0.2.0 or later.
 
 The server returns at most 5,000 rows or 5 MiB per query. A cut result emits
 `PartialResultWarning`. In a job that must not save partial data, require a complete

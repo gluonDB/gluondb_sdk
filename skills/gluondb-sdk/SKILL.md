@@ -50,7 +50,7 @@ console.log(result.data.columns); // [{ name, type }, ...]
 console.log(result.data.rows);    // [[...], ...]
 console.log(result.meta.execution_time_ms);
 
-// Results stop at 5,000 rows / 5 MiB. Throw instead of using a partial one (after 0.1.0):
+// Results stop at 5,000 rows / 5 MiB. Throw instead of using a partial one (0.2.0+):
 const { data } = requireComplete(await pg.query("SELECT * FROM daily_sales"));
 
 // Or bind by project + datasource name
@@ -116,7 +116,7 @@ print(result.columns)   # [Column(name=..., type=...), ...]
 print(result.rows)      # [[...], ...]
 print(result.row_count)   # rows returned, not rows matched
 
-# Results stop at 5,000 rows / 5 MiB. Raise instead of using a partial one (after 0.1.0):
+# Results stop at 5,000 rows / 5 MiB. Raise instead of using a partial one (0.2.0+):
 rows = pg.query("SELECT * FROM daily_sales").require_complete().rows
 
 # Convert to pandas DataFrame
